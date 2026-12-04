@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Transaction History – Beng Bank</title>
+<meta name="description" content="Your Beng Bank transaction history.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script src="main.js" defer></script>
+</head>
+<body data-page="transactions">
+<main id="main">
+<div class="page-title"><h1>Transaction history</h1><p>Search and filter your recent activity</p></div>
+<section class="section" style="padding-top:8px"><div class="container">
+ <div class="toolbar"><label class="sr" for="q">Search</label><input id="q" type="search" placeholder="Search transactions…">
+  <label class="sr" for="type">Type</label><select id="type"><option value="">All types</option><option value="deposit">Deposits</option><option value="withdrawal">Withdrawals</option></select></div>
+ <div class="table-wrap"><table><thead><tr><th>Date</th><th>Type</th><th class="num">Amount</th><th>Status</th></tr></thead><tbody id="txn-body">
+  <tr data-type="deposit"><td>01/04/2025</td><td>Deposit</td><td class="num amt in">+$200.00</td><td><span class="badge done">Completed</span></td></tr>
+  <tr data-type="withdrawal"><td>29/03/2025</td><td>Withdrawal</td><td class="num amt out">−$50.00</td><td><span class="badge done">Completed</span></td></tr>
+  <tr data-type="deposit"><td>25/03/2025</td><td>Deposit</td><td class="num amt in">+$300.00</td><td><span class="badge done">Completed</span></td></tr>
+ </tbody></table><p id="empty" class="hint" hidden style="padding:24px">No transactions match your search.</p></div>
+</div></section>
+</main>
+</body>
+</html>

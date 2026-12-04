@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard – Beng Bank</title>
+<meta name="description" content="Your Beng Bank account overview.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script src="main.js" defer></script>
+</head>
+<body data-page="dashboard">
+<main id="main">
+<section class="dash"><div class="container">
+ <div class="dash-head"><div><h1>Welcome back, <span data-user>John Doe</span></h1><p>Here's how your account looks today.</p></div></div>
+ <div class="dash-grid">
+  <div class="balance-card reveal"><small>Account balance</small><strong>$5,320.00</strong><p class="meta">Checking · •••• 4821</p>
+   <div class="quick"><a class="btn" href="transactions.html">View history</a><a class="btn btn-light" href="contact.html">Contact support</a></div></div>
+  <div class="card reveal"><div class="card-head"><h2>Recent transactions</h2><a href="transactions.html">View all</a></div>
+   <ul class="txn-list">
+    <li><div><div class="txn-name">Deposit</div><div class="txn-date">01 Apr 2025</div></div><span class="amt in">+$200.00</span></li>
+    <li><div><div class="txn-name">Withdrawal</div><div class="txn-date">29 Mar 2025</div></div><span class="amt out">−$50.00</span></li>
+    <li><div><div class="txn-name">Deposit</div><div class="txn-date">25 Mar 2025</div></div><span class="amt in">+$300.00</span></li>
+   </ul></div>
+ </div></div></section>
+</main>
+</body>
+</html>
