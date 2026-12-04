@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Manage Account – Beng Bank</title>
 <meta name="description" content="Update your Beng Bank account details.">
+<meta name="color-scheme" content="light">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -14,12 +15,33 @@
 <body data-page="manage">
 <main id="main">
 <div class="page-title"><h1>Manage your account</h1><p>Keep your details up to date</p></div>
-<section class="section" style="padding-top:32px"><div class="container form-wrap"><form class="panel" data-form="manage">
- <div class="notice" role="status"></div>
- <div class="field"><label for="username">Username</label><input type="text" id="username" name="username" value="JohnDoe" readonly></div>
- <div class="field"><label for="email">Email address</label><input type="email" id="email" name="email" value="john.doe@example.com" autocomplete="email" data-req aria-describedby="email-err"><p class="err" id="email-err"></p></div>
- <div class="field"><label for="password">New password <span style="font-weight:400;color:var(--muted)">(optional)</span></label><input type="password" id="password" name="password" autocomplete="new-password" data-min="8" aria-describedby="password-err"><p class="err" id="password-err"></p></div>
- <button class="btn btn-block" type="submit">Update details</button></form></div></section>
+<section class="section" style="padding-top:32px"><div class="container form-wrap">
+<form class="panel" data-form="manage" aria-labelledby="manage-heading">
+ <h2 id="manage-heading" class="sr">Manage account form</h2>
+ <div class="notice" role="status" aria-live="polite"></div>
+ <div class="field">
+  <label for="username">Username</label>
+  <input type="text" id="username" name="username" value="JohnDoe" readonly aria-describedby="username-hint">
+  <p class="hint" id="username-hint" style="text-align:left;margin-top:6px">Usernames can't be changed.</p>
+ </div>
+ <div class="field">
+  <label for="email">Email address</label>
+  <input type="email" id="email" name="email" value="john.doe@example.com" autocomplete="email" data-req aria-describedby="email-err">
+  <p class="err" id="email-err"></p>
+ </div>
+ <div class="field">
+  <label for="password">New password <span style="font-weight:400;color:var(--muted)">(optional)</span></label>
+  <div class="pw-wrap">
+   <input type="password" id="password" name="password" autocomplete="new-password" data-min="8" aria-describedby="password-err password-hint">
+   <button type="button" class="pw-toggle" aria-label="Show password" aria-pressed="false">Show</button>
+  </div>
+  <p class="err" id="password-err"></p>
+  <p class="hint" id="password-hint" style="text-align:left;margin-top:4px">At least 8 characters.</p>
+ </div>
+ <button class="btn btn-block" type="submit">Update details</button>
+ <p class="hint"><a href="dashboard.html">Back to dashboard</a></p>
+</form>
+</div></section>
 </main>
 </body>
 </html>
