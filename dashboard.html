@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Dashboard – Beng Bank</title>
 <meta name="description" content="Your Beng Bank account overview.">
+<meta name="color-scheme" content="light">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -13,18 +14,33 @@
 </head>
 <body data-page="dashboard">
 <main id="main">
-<section class="dash"><div class="container">
- <div class="dash-head"><div><h1>Welcome back, <span data-user>John Doe</span></h1><p>Here's how your account looks today.</p></div></div>
+<section class="dash" aria-labelledby="dash-title"><div class="container">
+ <div class="dash-head">
+  <div>
+   <h1 id="dash-title">Welcome back, <span data-user>there</span></h1>
+   <p>Here's how your account looks today.</p>
+  </div>
+  <p class="meta" data-last-login>Last login: —</p>
+ </div>
  <div class="dash-grid">
-  <div class="balance-card reveal"><small>Account balance</small><strong>$5,320.00</strong><p class="meta">Checking · •••• 4821</p>
-   <div class="quick"><a class="btn" href="transactions.html">View history</a><a class="btn btn-light" href="contact.html">Contact support</a></div></div>
-  <div class="card reveal"><div class="card-head"><h2>Recent transactions</h2><a href="transactions.html">View all</a></div>
-   <ul class="txn-list">
-    <li><div><div class="txn-name">Deposit</div><div class="txn-date">01 Apr 2025</div></div><span class="amt in">+$200.00</span></li>
-    <li><div><div class="txn-name">Withdrawal</div><div class="txn-date">29 Mar 2025</div></div><span class="amt out">−$50.00</span></li>
-    <li><div><div class="txn-name">Deposit</div><div class="txn-date">25 Mar 2025</div></div><span class="amt in">+$300.00</span></li>
-   </ul></div>
- </div></div></section>
+  <div class="balance-card reveal">
+   <small>Account balance</small>
+   <strong data-balance class="skeleton">$0.00</strong>
+   <p class="meta">Checking · •••• 4821</p>
+   <p class="avail" data-available></p>
+   <div class="quick">
+    <a class="btn" href="transactions.html">View history</a>
+    <a class="btn btn-light" href="contact.html">Contact support</a>
+   </div>
+  </div>
+  <div class="card reveal">
+   <div class="card-head"><h2>Recent transactions</h2><a href="transactions.html">View all</a></div>
+   <ul class="txn-list" data-recent>
+    <li><div><div class="txn-name skeleton">Loading…</div><div class="txn-date skeleton">—</div></div><span class="amt skeleton">+$0.00</span></li>
+   </ul>
+  </div>
+ </div>
+</div></section>
 </main>
 </body>
 </html>
