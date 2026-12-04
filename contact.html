@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Contact – Beng Bank</title>
 <meta name="description" content="Get in touch with the Beng Bank support team.">
+<meta name="color-scheme" content="light">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -14,12 +15,29 @@
 <body data-page="contact">
 <main id="main">
 <div class="page-title"><h1>Contact us</h1><p>We reply within one business day</p></div>
-<section class="section" style="padding-top:32px"><div class="container form-wrap"><form class="panel" data-form="contact">
- <div class="notice" role="status"></div>
- <div class="field"><label for="name">Full name</label><input type="text" id="name" name="name" autocomplete="name" data-req aria-describedby="name-err"><p class="err" id="name-err"></p></div>
- <div class="field"><label for="email">Email address</label><input type="email" id="email" name="email" autocomplete="email" data-req aria-describedby="email-err"><p class="err" id="email-err"></p></div>
- <div class="field"><label for="message">Message</label><textarea id="message" name="message" rows="5" data-req data-min="10" aria-describedby="message-err"></textarea><p class="err" id="message-err"></p></div>
- <button class="btn btn-block" type="submit">Send message</button></form></div></section>
+<section class="section" style="padding-top:32px"><div class="container form-wrap">
+<form class="panel" data-form="contact" aria-labelledby="contact-heading">
+ <h2 id="contact-heading" class="sr">Contact form</h2>
+ <div class="notice" role="status" aria-live="polite"></div>
+ <div class="field">
+  <label for="name">Full name</label>
+  <input type="text" id="name" name="name" autocomplete="name" data-req aria-describedby="name-err">
+  <p class="err" id="name-err"></p>
+ </div>
+ <div class="field">
+  <label for="email">Email address</label>
+  <input type="email" id="email" name="email" autocomplete="email" data-req aria-describedby="email-err">
+  <p class="err" id="email-err"></p>
+ </div>
+ <div class="field">
+  <label for="message">Message</label>
+  <textarea id="message" name="message" rows="5" data-req data-min="10" aria-describedby="message-err"></textarea>
+  <p class="err" id="message-err"></p>
+ </div>
+ <button class="btn btn-block" type="submit">Send message</button>
+ <p class="hint">Prefer email? Write to <a href="mailto:support@bengbank.example">support@bengbank.example</a>.</p>
+</form>
+</div></section>
 </main>
 </body>
 </html>
