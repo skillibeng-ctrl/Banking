@@ -12,6 +12,13 @@
 
   function delay(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
 
+  var demoTransactions = [
+    { id: 'TX-1049', date: '2025-04-01', type: 'deposit',    desc: 'Deposit',    amount: 200,  status: 'completed' },
+    { id: 'TX-1048', date: '2025-03-29', type: 'withdrawal', desc: 'Withdrawal', amount: -50,  status: 'completed' },
+    { id: 'TX-1047', date: '2025-03-25', type: 'deposit',    desc: 'Deposit',    amount: 300,  status: 'completed' },
+    { id: 'TX-1046', date: '2025-03-22', type: 'deposit',    desc: 'Payroll',    amount: 1200, status: 'pending' }
+  ];
+
   // Stub API — replace bodies with real fetch() calls when backend exists.
   var api = {
     me: function () {
@@ -24,12 +31,15 @@
     login: function (username, password) {
       return delay(320).then(function () {
         if (!username || !password) throw { code: 400, message: 'Missing credentials.' };
+        var existing = store.get('user');
+        var displayName = username.trim().replace(/[._-]+/g, ' ').replace(/\b\w/g, function (c) { return c.toUpperCase(); });
         var user = {
-          name: username,
-          email: username.toLowerCase().replace(/\s+/g, '.') + '@example.com',
+          name: existing && existing.name ? existing.name : displayName,
+          username: username,
+          email: existing && existing.email ? existing.email : username.toLowerCase().replace(/\s+/g, '.') + '@example.com',
           lastLogin: new Date().toISOString(),
-          balance: 5320.00,
-          available: 5120.00,
+          balance: existing ? existing.balance : 5320.00,
+          available: existing ? existing.available : 5120.00,
           account: '•••• 4821'
         };
         store.set('user', user);
@@ -48,15 +58,37 @@
       return delay(160).then(function () {
         var u = store.get('user');
         if (!u) throw { code: 401, message: 'Not signed in.' };
-        var rows = [
-          { id: 'TX-1049', date: '2025-04-01', type: 'deposit',    desc: 'Deposit',    amount: 200,  status: 'completed' },
-          { id: 'TX-1048', date: '2025-03-29', type: 'withdrawal', desc: 'Withdrawal', amount: -50,  status: 'completed' },
-          { id: 'TX-1047', date: '2025-03-25', type: 'deposit',    desc: 'Deposit',    amount: 300,  status: 'completed' },
-          { id: 'TX-1046', date: '2025-03-22', type: 'deposit',    desc: 'Payroll',    amount: 1200, status: 'pending'   }
-        ];
+        var rows = store.get('transactions') || demoTransactions.map(function (row) {
+          return Object.assign({}, row);
+        });
         var running = 0;
         rows.forEach(function (r) { running += r.amount; r.balance = running; });
         return rows;
+      });
+    },
+    transfer: function (recipient, amount) {
+      return delay(500).then(function () {
+        var u = store.get('user');
+        if (!u) throw { code: 401, message: 'Not signed in.' };
+        amount = Number(amount);
+        if (!recipient || !Number.isFinite(amount) || amount <= 0) throw { code: 400, message: 'Enter a recipient and a valid amount.' };
+        if (amount > u.available) throw { code: 400, message: 'This transfer exceeds your available balance.' };
+        u.balance -= amount;
+        u.available -= amount;
+        store.set('user', u);
+        var rows = store.get('transactions') || demoTransactions.map(function (row) {
+          return Object.assign({}, row);
+        });
+        rows.unshift({
+          id: 'TX-' + String(Date.now()).slice(-4),
+          date: new Date().toISOString().slice(0, 10),
+          type: 'withdrawal',
+          desc: 'Transfer to ' + recipient,
+          amount: -amount,
+          status: 'completed'
+        });
+        store.set('transactions', rows);
+        return { balance: u.balance, available: u.available };
       });
     },
     contact: function (payload) {
@@ -68,6 +100,7 @@
     updateProfile: function (payload) {
       return delay(360).then(function () {
         var u = store.get('user') || {};
+        if (payload.name) u.name = payload.name;
         if (payload.email) u.email = payload.email;
         store.set('user', u);
         return u;
@@ -262,13 +295,63 @@
     }).catch(function () {});
   }
 
+  var manageForm = document.querySelector('[data-form="manage"]');
+  if (manageForm) {
+    api.me().then(function (u) {
+      var username = manageForm.querySelector('[name="username"]');
+      var name = manageForm.querySelector('[name="name"]');
+      var email = manageForm.querySelector('[name="email"]');
+      if (username) username.value = u.username || '';
+      if (name) name.value = u.name || '';
+      if (email) email.value = u.email || '';
+    }).catch(function () {});
+  }
+
   var balanceEl = document.querySelector('[data-balance]');
   if (balanceEl) {
     api.balance().then(function (b) {
       balanceEl.textContent = '$' + b.current.toLocaleString(undefined, { minimumFractionDigits: 2 });
       var avail = document.querySelector('[data-available]');
       if (avail) avail.textContent = '$' + b.available.toLocaleString(undefined, { minimumFractionDigits: 2 }) + ' available';
+      var transferAvail = document.querySelector('[data-transfer-available]');
+      if (transferAvail) transferAvail.textContent = '$' + b.available.toLocaleString(undefined, { minimumFractionDigits: 2 });
     }).catch(function () {});
+  }
+
+  var transferDialog = document.querySelector('[data-transfer-dialog]');
+  var openTransfer = document.querySelector('[data-open-transfer]');
+  if (transferDialog && openTransfer) {
+    openTransfer.addEventListener('click', function () {
+      transferDialog.showModal();
+      document.getElementById('recipient').focus();
+    });
+    var closeTransfer = document.querySelector('[data-close-transfer]');
+    if (closeTransfer) closeTransfer.addEventListener('click', function () { transferDialog.close(); });
+    transferDialog.addEventListener('click', function (e) {
+      if (e.target === transferDialog) transferDialog.close();
+    });
+  }
+
+  var transferForm = document.querySelector('[data-transfer-form]');
+  if (transferForm) {
+    transferForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (!validate(transferForm)) { note(transferForm, 'bad', 'Check the transfer details below.'); return; }
+      var submit = transferForm.querySelector('button[type="submit"]');
+      var data = collect(transferForm);
+      withBusy(submit, function () {
+        return api.transfer(data.recipient, data.amount).then(function (result) {
+          transferForm.reset();
+          transferDialog.close();
+          if (balanceEl) balanceEl.textContent = '$' + result.balance.toLocaleString(undefined, { minimumFractionDigits: 2 });
+          var avail = document.querySelector('[data-available]');
+          if (avail) avail.textContent = '$' + result.available.toLocaleString(undefined, { minimumFractionDigits: 2 }) + ' available';
+          location.reload();
+        }).catch(function (err) {
+          note(transferForm, 'bad', err.message || 'Unable to complete the transfer.');
+        });
+      });
+    });
   }
 
   var recentList = document.querySelector('[data-recent]');
@@ -328,6 +411,28 @@
     }
     document.getElementById('q').addEventListener('input', filterLater);
     document.getElementById('type').addEventListener('change', render);
+
+    var exportBtn = document.querySelector('[data-export]');
+    if (exportBtn) {
+      exportBtn.addEventListener('click', function () {
+        var q = (document.getElementById('q').value || '').toLowerCase();
+        var type = document.getElementById('type').value;
+        var filtered = allRows.filter(function (r) {
+          var matchQ = !q || (r.desc + ' ' + r.id + ' ' + r.date).toLowerCase().indexOf(q) > -1;
+          return matchQ && (!type || r.type === type);
+        });
+        var csv = 'Date,Reference,Description,Amount,Status\n' + filtered.map(function (r) {
+          return [r.date, r.id, '"' + r.desc.replace(/"/g, '""') + '"', r.amount, r.status].join(',');
+        }).join('\n');
+        var blob = new Blob([csv], { type: 'text/csv;charset=utf-8' });
+        var url = URL.createObjectURL(blob);
+        var link = document.createElement('a');
+        link.href = url;
+        link.download = 'beng-bank-transactions.csv';
+        link.click();
+        URL.revokeObjectURL(url);
+      });
+    }
   }
 
   // ---------------------------------------------------------------------------
